@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { projects } from '../../data/projects';
+import { projects, type Project } from '../../data/projects';
 import TechChip from '../ui/TechChip';
 import CategoryBadge from '../ui/CategoryBadge';
 import SceneContainer from '../three/SceneContainer';
@@ -13,15 +13,9 @@ import '../../assets/styles/Projects.scss';
 gsap.registerPlugin(ScrollTrigger);
 
 const imageMap: Record<string, string> = {
-  mernProducts: images.mernProducts,
-  vanLifeApp: images.vanLifeApp,
-  tenziesGame: images.tenziesGame,
   edaproject: images.edaproject,
   neuralnetwork: images.neuralnetwork,
   xmppimage: images.xmppimage,
-  houghTransform: images.houghTransform,
-  berserkMatch: images.berserkMatch,
-  covidHunt: images.covidHunt,
 };
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -32,12 +26,46 @@ const CATEGORY_LABEL: Record<string, string> = {
   systems: 'Systems',
   'open-source': 'Open Source',
   'open-source-contribution': 'Open Source Contribution',
+  research: 'Research',
 };
+
+function ProjectMetadata({ project }: { project: Project }) {
+  const context = project.context
+    ?? (project.collaboration === 'team' ? 'Team project' : undefined);
+
+  return (
+    <>
+      {context && <p>{context}</p>}
+      {project.highlights?.length ? (
+        <ul>
+          {project.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+        </ul>
+      ) : null}
+    </>
+  );
+}
+
+function ProjectLinks({ project, className }: { project: Project; className?: string }) {
+  return (
+    <span className={className}>
+      {project.liveUrl && (
+        <a href={project.liveUrl} target="_blank" rel="noreferrer">Live Demo →</a>
+      )}{' '}
+      {project.githubUrl && (
+        <a href={project.githubUrl} target="_blank" rel="noreferrer">GitHub →</a>
+      )}{' '}
+      {project.videoUrl && (
+        <a href={project.videoUrl} target="_blank" rel="noreferrer">Video →</a>
+      )}
+    </span>
+  );
+}
 
 export default function Projects() {
   const sectionRef = useRef<HTMLElement>(null);
   const featured = projects.find((p) => p.featured);
-  const gridProjects = projects.filter((p) => !p.featured);
+  const gridProjects = projects.filter((p) => p.tier === 'feature' && !p.featured);
+  const moreProjects = projects.filter((p) => p.tier === 'more');
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -164,19 +192,13 @@ export default function Projects() {
             <CategoryBadge category={CATEGORY_LABEL[featured.category] ?? featured.category} />
             <h3 className="featured-title">{featured.title}</h3>
             <p className="featured-description">{featured.description}</p>
+            <ProjectMetadata project={featured} />
             <div className="featured-chips">
               {featured.techStack.map((tech) => (
                 <TechChip key={tech} label={tech} />
               ))}
             </div>
-            <div className="featured-links">
-              {featured.liveUrl && (
-                <a href={featured.liveUrl} target="_blank" rel="noreferrer">Live Demo →</a>
-              )}
-              {featured.githubUrl && (
-                <a href={featured.githubUrl} target="_blank" rel="noreferrer">GitHub →</a>
-              )}
-            </div>
+            <ProjectLinks project={featured} className="featured-links" />
           </div>
         </div>
       )}
@@ -193,22 +215,28 @@ export default function Projects() {
               <CategoryBadge category={CATEGORY_LABEL[project.category] ?? project.category} />
               <h3 className="project-title">{project.title}</h3>
               <p className="project-description">{project.description}</p>
+              <ProjectMetadata project={project} />
               <div className="project-chips">
                 {project.techStack.map((tech) => (
                   <TechChip key={tech} label={tech} />
                 ))}
               </div>
-              <div className="project-links">
-                {project.liveUrl && (
-                  <a href={project.liveUrl} target="_blank" rel="noreferrer">Live →</a>
-                )}
-                {project.githubUrl && (
-                  <a href={project.githubUrl} target="_blank" rel="noreferrer">GitHub →</a>
-                )}
-              </div>
+              <ProjectLinks project={project} className="project-links" />
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="glass-card">
+        <h3>More projects</h3>
+        <ul>
+          {moreProjects.map((project) => (
+            <li key={project.id}>
+              <strong>{project.title}</strong> — {project.description}{' '}
+              <ProjectLinks project={project} />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

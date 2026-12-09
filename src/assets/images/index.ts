@@ -5,9 +5,6 @@ export { default as xmppimage } from './xmppchat.png';
 export { default as houghTransform } from './houghTransform.jpeg';
 export { default as berserkMatch } from './berserkmatch.png';
 export { default as covidHunt } from './covidhunt.png';
-export {default as mernProducts} from './mernProducts.png';
-export {default as tenziesGame} from  './tenziesGame.png';
-export {default as vanLifeApp} from './vanLife.png'; 
 // Other images that might be used in other components
 export { default as portfolioImg } from './portfolio_img.jpg';
 export { default as bgDark } from './bg-dark.png';
