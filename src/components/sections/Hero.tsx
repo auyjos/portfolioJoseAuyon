@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { faEnvelope, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { profile } from '../../data/profile';
 import SceneContainer from '../three/SceneContainer';
 import ConstellationNetwork from '../three/ConstellationNetwork';
 import WireframeIcosahedron from '../three/WireframeIcosahedron';
@@ -148,18 +149,14 @@ export default function Hero() {
           </div>
         </div>
 
-        <p className="hero-label">Software Engineer &amp; AI Builder</p>
+        <p className="hero-label">{profile.headline}</p>
 
         <h1 className="hero-name">
           <span className="hero-name-text">José Auyón</span>
           <span className="hero-name-underline" aria-hidden="true" />
         </h1>
 
-        <p className="hero-bio">
-          Software Engineer with experience across enterprise software, full-stack
-          product development, and AI-enabled solutions. Building production systems,
-          client-facing platforms, and intelligent tools.
-        </p>
+        <p className="hero-bio">{profile.bio}</p>
 
         <div className="hero-socials">
           <MagneticLink href="https://github.com/auyjos" target="_blank" rel="noreferrer" aria-label="GitHub">

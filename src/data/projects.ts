@@ -3,10 +3,10 @@ export interface Project {
   title: string;
   description: string;
   techStack: string[];
-  category: 'frontend' | 'backend' | 'fullstack' | 'ai-ml' | 'systems';
+  category: 'frontend' | 'backend' | 'fullstack' | 'ai-ml' | 'systems' | 'open-source' | 'open-source-contribution';
   liveUrl?: string;
   githubUrl?: string;
-  image: string;
+  image?: string;
   featured: boolean;
 }
 
@@ -18,9 +18,26 @@ export const projects: Project[] = [
     techStack: ['React', 'Node.js', 'MongoDB', 'Express', 'Chakra UI', 'Zustand'],
     category: 'fullstack',
     liveUrl: 'https://e-commerce-jznx.onrender.com',
-    githubUrl: 'https://github.com/auyjos/mern-ecommerce',
     image: 'mernProducts',
     featured: true,
+  },
+  {
+    id: 'git-profile-switcher',
+    title: 'Git Profile Switcher',
+    description: 'Co-created a desktop app for repository-specific Git identities, SSH/GPG configuration, and profile switching.',
+    techStack: ['Electron', 'React', 'TypeScript'],
+    category: 'open-source',
+    githubUrl: 'https://github.com/Kinau-Guatemala/git-profile-switcher',
+    featured: false,
+  },
+  {
+    id: '100cosas-astro-styling',
+    title: 'Contribution · midudev/100cosas.dev #7',
+    description: 'Diagnosed broken styling after an Astro upgrade and moved @tailwindcss/vite from Astro integrations to Vite plugins, restoring CSS utilities and layout.',
+    techStack: ['Astro', 'Vite', 'Tailwind CSS'],
+    category: 'open-source-contribution',
+    githubUrl: 'https://github.com/midudev/100cosas.dev/pull/7',
+    featured: false,
   },
   {
     id: 'vanlife',
@@ -80,25 +97,6 @@ export const projects: Project[] = [
     category: 'systems',
     githubUrl: 'https://github.com/auyjos/HoughTransform.git',
     image: 'houghTransform',
-    featured: false,
-  },
-  {
-    id: 'berserk-match',
-    title: 'Berserk Match',
-    description: 'Memory card game built with React hooks and component state.',
-    techStack: ['React.js', 'JavaScript'],
-    category: 'frontend',
-    liveUrl: 'https://wemanage.jp',
-    image: 'berserkMatch',
-    featured: false,
-  },
-  {
-    id: 'covid-hunt',
-    title: 'Covid Hunt Game',
-    description: '2D shooting game built with OOP principles and Greenfoot framework.',
-    techStack: ['Java', 'Greenfoot', 'OOP'],
-    category: 'systems',
-    image: 'covidHunt',
     featured: false,
   },
 ];

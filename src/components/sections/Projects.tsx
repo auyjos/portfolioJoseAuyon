@@ -30,6 +30,8 @@ const CATEGORY_LABEL: Record<string, string> = {
   fullstack: 'Full Stack',
   'ai-ml': 'AI / ML',
   systems: 'Systems',
+  'open-source': 'Open Source',
+  'open-source-contribution': 'Open Source Contribution',
 };
 
 export default function Projects() {
@@ -152,9 +154,11 @@ export default function Projects() {
 
       {featured && (
         <div className="featured-project">
-          <div className="featured-image">
-            <img src={imageMap[featured.image]} alt={featured.title} />
-          </div>
+          {featured.image && imageMap[featured.image] && (
+            <div className="featured-image">
+              <img src={imageMap[featured.image]} alt={featured.title} />
+            </div>
+          )}
           <div className="featured-info">
             <p className="featured-label">Featured Project</p>
             <CategoryBadge category={CATEGORY_LABEL[featured.category] ?? featured.category} />
@@ -180,7 +184,7 @@ export default function Projects() {
       <div className="projects-grid">
         {gridProjects.map((project) => (
           <div key={project.id} className="project-card">
-            {imageMap[project.image] && (
+            {project.image && imageMap[project.image] && (
               <div className="project-image">
                 <img src={imageMap[project.image]} alt={project.title} />
               </div>

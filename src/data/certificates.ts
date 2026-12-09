@@ -9,6 +9,13 @@ export interface Certificate {
 
 export const certificates: Certificate[] = [
   {
+    id: 'claude-certified-architect',
+    title: 'Claude Certified Architect',
+    provider: 'Anthropic · Aug 2026',
+    category: 'ai',
+    image: '',
+  },
+  {
     id: 'java-spring',
     title: 'Java Backend (Spring Boot) Developer',
     provider: 'Ada School / Swisscontact',
@@ -17,10 +24,17 @@ export const certificates: Certificate[] = [
   },
   {
     id: 'bootdev-backend',
-    title: 'Back-end Developer Professional Certificate',
-    provider: 'Boot.dev',
+    title: 'Backend Developer Professional Certificate',
+    provider: 'Boot.dev · Dec 2026',
     category: 'backend',
-    image: 'softwareengineer',
+    image: '',
+  },
+  {
+    id: 'bootdev-rag',
+    title: 'Retrieval Augmented Generation (RAG)',
+    provider: 'Boot.dev',
+    category: 'ai',
+    image: '',
   },
   {
     id: 'chatgpt-prompt',

@@ -10,7 +10,7 @@ import '../../assets/styles/Timeline.scss';
 gsap.registerPlugin(ScrollTrigger);
 
 // Sub-project names with AI work get a badge
-const AI_SUBPROJECTS = new Set(['FocalPoints', 'Alina (Legal AI SaaS)']);
+const AI_SUBPROJECTS = new Set(['Alina: AI legal-document processing']);
 
 export default function Timeline() {
   const sectionRef = useRef<HTMLElement>(null);

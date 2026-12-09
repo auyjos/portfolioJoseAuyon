@@ -9,47 +9,67 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    id: 'fullstack',
-    title: 'Full Stack Development',
+    id: 'backend',
+    title: 'Backend',
     icon: 'faCode',
     geometry: 'cube',
     technologies: [
-      'React', 'Next.js', 'Vue.js', 'Node.js', 'Express.js',
-      'Flask', 'FastAPI', 'Laravel', 'Spring Boot', 'React Native', 'GraphQL',
+      'Java', 'Spring Boot', 'Ruby on Rails', 'Python', 'FastAPI', 'Flask',
+      'Node.js', 'Express', 'NestJS', 'Go', 'PHP',
     ],
-    description: 'Modern web applications across frontend and backend with diverse frameworks.',
+    description: 'Backend services and APIs.',
+  },
+  {
+    id: 'fullstack',
+    title: 'Frontend & mobile',
+    icon: 'faCode',
+    geometry: 'cube',
+    technologies: [
+      'TypeScript', 'JavaScript', 'React', 'Next.js', 'React Native/Expo', 'WordPress', 'Shopify Liquid',
+    ],
+    description: 'Web, mobile and storefront development.',
   },
   {
     id: 'devops',
-    title: 'DevOps & Cloud',
+    title: 'Cloud & platform',
     icon: 'faCloud',
     geometry: 'torus',
     technologies: [
-      'AWS', 'Azure', 'Docker', 'Kubernetes', 'GitHub Actions',
-      'GitLab CI/CD', 'Nginx', 'Firebase', 'Railway', 'Vercel',
+      'AWS (S3, EC2, ECS/Fargate, Lambda, IAM, CloudWatch, Bedrock)', 'Azure',
+      'Docker', 'Terraform', 'Nginx', 'Jenkins', 'GitHub/GitLab CI',
     ],
-    description: 'CI/CD pipelines, container orchestration, cloud infrastructure, deployment automation.',
-  },
-  {
-    id: 'ai-ml',
-    title: 'AI & Machine Learning',
-    icon: 'faBrain',
-    geometry: 'octahedron',
-    technologies: [
-      'OpenAI API', 'Gemini', 'RAG', 'Vector DBs', 'Prompt Engineering',
-      'PyTorch', 'scikit-learn', 'Pandas', 'LangChain',
-    ],
-    description: 'AI integrations, neural networks, predictive modeling, LLM-powered applications.',
+    description: 'Cloud infrastructure, containers and delivery pipelines.',
   },
   {
     id: 'data',
-    title: 'Data & Databases',
+    title: 'Data',
     icon: 'faDatabase',
     geometry: 'doubleHelix',
     technologies: [
-      'PostgreSQL', 'MySQL', 'MongoDB', 'Oracle', 'Supabase',
-      'Neo4j', 'Pandas', 'PowerBI', 'R',
+      'PostgreSQL', 'MySQL', 'MariaDB', 'MongoDB', 'Redis', 'SQL', 'Pandas', 'query optimisation',
     ],
-    description: 'Database design, data pipelines, analytics, visualization.',
+    description: 'Data storage, processing and query performance.',
+  },
+  {
+    id: 'architecture-ops',
+    title: 'Architecture & ops',
+    icon: 'faCloud',
+    geometry: 'torus',
+    technologies: [
+      'event-driven systems', 'concurrency', 'idempotency', 'API integration', 'OIDC',
+      'RBAC', 'RCA', 'Datadog', 'Splunk', 'SonarQube',
+    ],
+    description: 'Integration architecture and production operations.',
+  },
+  {
+    id: 'ai-ml',
+    title: 'AI & testing',
+    icon: 'faBrain',
+    geometry: 'octahedron',
+    technologies: [
+      'OpenAI', 'Claude', 'Gemini', 'RAG', 'agent evaluations', 'MCP',
+      'vector search', 'OCR', 'pytest', 'Vitest', 'JUnit', 'Jest',
+    ],
+    description: 'Applied AI, agent evaluations and automated testing.',
   },
 ];
