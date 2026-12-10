@@ -9,6 +9,7 @@ export interface AiLabCell {
   body: string;
   chips: string[];
   projectIds?: ProjectId[];
+  code?: string;
 }
 
 export const aiLabCells: AiLabCell[] = [
@@ -18,6 +19,9 @@ export const aiLabCells: AiLabCell[] = [
     labels: ['production'],
     body: 'Document extraction pipeline: OCR, LLM extraction into structured output and Excel report generation, with agent evaluations for extraction quality and consistency.',
     chips: ['Python', 'Flask', 'OCR', 'LLM APIs', 'AWS'],
+    code: `# pipeline shape (illustrative)
+pipeline = OCR() >> LLMExtract(schema=LegalDocument) >> ExcelReport()
+evals    = AgentEval(pipeline).check("extraction_quality", "consistency")`,
   },
   {
     id: 'aml',
@@ -26,6 +30,10 @@ export const aiLabCells: AiLabCell[] = [
     body: 'A team of three built a prototype that flags money-laundering patterns across a sender’s transaction history and identifies the transactions that drove each alert. A Transformer autoencoder scores anomalies using reconstruction error, and its encoder is reused in a supervised classifier compared against a from-scratch baseline. The Streamlit MVP shows an attention heatmap and plain-language explanations.',
     chips: ['PyTorch', 'Transformers', 'Streamlit'],
     projectIds: ['remittance-aml'],
+    code: `# two-stage model
+stage_a = TransformerAutoencoder().fit(normal_histories)   # reconstruction error → anomaly score
+stage_b = Classifier(encoder=stage_a.encoder)             # transfer learning, ablated vs from-scratch
+app     = streamlit(stage_a, stage_b, explain="attention heatmap + plain language")`,
   },
   {
     id: 'rag',
