@@ -1,0 +1,135 @@
+.portfolio-terminal {
+  --terminal-row: 1.5em;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  font: 13px / var(--terminal-row) var(--font-code);
+  text-align: left;
+
+  &:focus-within {
+    border-color: var(--muted);
+  }
+
+  &__output {
+    height: calc(6 * var(--terminal-row));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    white-space: pre-wrap;
+  }
+
+  &__transcript {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: 100%;
+  }
+
+  &__prompt {
+    white-space: nowrap;
+
+    b {
+      color: var(--accent);
+      font-weight: inherit;
+    }
+  }
+
+  &__line {
+    color: var(--text-2);
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  &__form {
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+
+  &__entry {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    container-type: inline-size;
+  }
+
+  &__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    caret-color: var(--accent);
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__hint {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    color: var(--muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+
+    &::before {
+      display: inline-block;
+      width: 0.62em;
+      height: 1em;
+      margin-right: 0.65em;
+      background: var(--accent);
+      vertical-align: -0.15em;
+      animation: portfolio-terminal-blink 1.05s step-end infinite;
+      content: '';
+    }
+  }
+
+  &__entry:has(&__hint) input {
+    caret-color: transparent;
+  }
+
+  @container (width < 36ch) {
+    &__hint-resume {
+      display: none;
+    }
+  }
+
+  @container (width < 24ch) {
+    &__hint-log {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    input {
+      font-size: 16px;
+    }
+  }
+}
+
+@keyframes portfolio-terminal-blink {
+  50% { opacity: 0; }
+}
