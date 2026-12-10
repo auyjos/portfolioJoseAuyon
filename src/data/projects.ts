@@ -6,7 +6,6 @@ export interface Project {
   category: 'frontend' | 'backend' | 'fullstack' | 'ai-ml' | 'systems' | 'open-source' | 'open-source-contribution' | 'research';
   liveUrl?: string;
   githubUrl?: string;
-  image?: string;
   featured: boolean;
   tier: 'feature' | 'more';
   collaboration?: 'solo' | 'team' | 'co-created';
@@ -301,7 +300,6 @@ const projectData = [
     techStack: ['Python', 'Pandas', 'Data Science'],
     category: 'ai-ml',
     githubUrl: 'https://github.com/auyjos/Proyecto1DS.git',
-    image: 'edaproject',
     featured: false,
     tier: 'more',
   },
@@ -312,7 +310,6 @@ const projectData = [
     techStack: ['Python', 'Neural Networks', 'PCA', 'scikit-learn'],
     category: 'ai-ml',
     githubUrl: 'https://github.com/erickguerra22/ProyectoFinal_DS.git',
-    image: 'neuralnetwork',
     featured: false,
     tier: 'more',
   },
@@ -323,7 +320,6 @@ const projectData = [
     techStack: ['React', 'Node.js', 'XMPP'],
     category: 'fullstack',
     githubUrl: 'https://github.com/auyjos/xmpp-react-app.git',
-    image: 'xmppimage',
     featured: false,
     tier: 'more',
   },

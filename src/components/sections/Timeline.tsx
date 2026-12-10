@@ -5,14 +5,6 @@ import '../../assets/styles/Timeline.scss';
 
 const AUTHOR = 'José Auyón';
 
-const HTEC_HIGHLIGHTS = [
-  'DRI for a media ingestion & delivery platform: architecture, releases, production ops',
-  'Incident root-cause analysis and live-event on-call',
-  'Primary technical contact for international integrations',
-  'Query performance: indexing, projections, batch operations',
-  'Proposed and secured a dedicated integration environment',
-];
-
 interface Commit {
   id: string;
   hash: string;
@@ -36,7 +28,7 @@ function projectSlug(name: string) {
 const log = experience.map((entry) => ({
   commit: { id: entry.id, hash: shortHash(entry.id), entry },
   branches: (entry.subProjects ?? []).map((project) => {
-    const slug = projectSlug(project.name);
+    const slug = project.scope ?? projectSlug(project.name);
     const id = `${entry.id}/${slug}`;
     return { id, hash: shortHash(id), entry, project, slug };
   }),
@@ -91,10 +83,8 @@ function CommitRow({ commit, selected, onSelect }: {
 function CommitDiff({ commit }: { commit: Commit }) {
   const { entry, project, id, hash } = commit;
   const [description, promotion] = entry.description.split(' Promoted from ');
-  const isHtecOverview = !project && entry.id === 'htec';
-  const highlights = project?.accomplishments ?? (isHtecOverview
-    ? HTEC_HIGHLIGHTS
-    : entry.subProjects?.flatMap(({ name, accomplishments }) =>
+  const highlights = project?.accomplishments ?? entry.highlights ?? (
+    entry.subProjects?.flatMap(({ name, accomplishments }) =>
       accomplishments.map((accomplishment) => `${name}: ${accomplishment}`)
     ) ?? []);
   const files = project?.tech ?? entry.techStack;
@@ -125,7 +115,7 @@ function CommitDiff({ commit }: { commit: Commit }) {
       {!project && <p className="experience-description">{description}</p>}
       {highlights.length > 0 && (
         <div className="experience-hunk">
-          <div className="experience-hunk-heading">@@ {project || isHtecOverview ? 'highlights' : 'branches'} @@</div>
+          <div className="experience-hunk-heading">@@ {project || entry.highlights ? 'highlights' : 'branches'} @@</div>
           <ul>
             {highlights.map((highlight) => (
               <li key={highlight}><span aria-hidden="true">+</span>{highlight}</li>

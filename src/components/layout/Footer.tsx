@@ -1,71 +1,31 @@
-import React, { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGithub, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
-import SceneContainer from '../three/SceneContainer';
-import ConstellationNetwork from '../three/ConstellationNetwork';
+import { profile } from '../../data/profile';
 import cvEnglish from '../../_someFolder/CVEnglishJoseAuyon.pdf';
 import '../../assets/styles/Footer.scss';
 
-function Footer() {
-  const [mouseX, setMouseX] = useState(0);
-  const [mouseY, setMouseY] = useState(0);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMouseX(e.clientX - rect.left - rect.width / 2);
-    setMouseY(-(e.clientY - rect.top - rect.height / 2));
-  };
-
+// contact.sh: contact details as a tiny shell script; every value is a real link.
+export default function Footer() {
+  const email = profile.links.email.replace(/^mailto:/, '');
   return (
-    <footer id="contact" className="site-footer" onMouseMove={handleMouseMove}>
-      <SceneContainer
-        className="footer-scene"
-        camera={{ position: [0, 0, 7], fov: 60 }}
-      >
-        <ConstellationNetwork count={40} mouseX={mouseX} mouseY={mouseY} />
-      </SceneContainer>
+    <footer id="contact" className="contact">
+      <p className="section-hud">// contact.sh</p>
+      <h2 className="section-title">Contact</h2>
 
-      <div className="footer-content">
-        <p className="footer-tagline">
-          Built with React &amp; Three.js &mdash; Jose Auyon &copy; {new Date().getFullYear()}
-        </p>
+      <pre className="contact-script" aria-label="Contact details">
+        <code>
+          <span className="com">#!/usr/bin/env bash</span>{'\n'}
+          <span className="com"># reach out about backend, platform or applied-AI work</span>{'\n\n'}
+          <span className="var">email</span>=<a href={profile.links.email}>"{email}"</a>{'\n'}
+          <span className="var">github</span>=<a href={profile.links.github} target="_blank" rel="noreferrer">"{profile.links.github}"</a>{'\n'}
+          <span className="var">linkedin</span>=<a href={profile.links.linkedin} target="_blank" rel="noreferrer">"{profile.links.linkedin}"</a>{'\n'}
+          <span className="var">resume</span>=<a href={cvEnglish} download="CVEnglishJoseAuyon.pdf">"./resume.pdf"</a>{'\n\n'}
+          <span className="fn">echo</span> <span className="str">"{profile.location}"</span>{'\n'}
+          <span className="fn">exit</span> 0
+        </code>
+      </pre>
 
-        <div className="footer-links">
-          <a
-            href="https://github.com/auyjos"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-          >
-            <FontAwesomeIcon icon={faGithub} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/jose-auyon/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-          >
-            <FontAwesomeIcon icon={faLinkedin} />
-          </a>
-          <a
-            href="mailto:auyon.joseandres@gmail.com"
-            aria-label="Email"
-          >
-            <FontAwesomeIcon icon={faEnvelope} />
-          </a>
-        </div>
-
-        <a
-          href={cvEnglish}
-          download="CVEnglishJoseAuyon.pdf"
-          className="footer-cv-link"
-        >
-          Download CV
-        </a>
-      </div>
+      <p className="contact-meta">
+        built with React · TypeScript · Vite · canvas — © {new Date().getFullYear()} {profile.name}
+      </p>
     </footer>
   );
 }
-
-export default Footer;

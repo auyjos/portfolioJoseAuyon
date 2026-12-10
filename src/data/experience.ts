@@ -1,5 +1,7 @@
 export interface SubProject {
   name: string;
+  /** Short conventional-commit scope shown in the git log, e.g. feat(media). */
+  scope?: string;
   tech: string[];
   accomplishments: string[];
 }
@@ -14,6 +16,8 @@ export interface ExperienceEntry {
   description: string;
   techStack: string[];
   tags?: string[];
+  /** Short overview bullets for the role's own diff panel (falls back to sub-project lines). */
+  highlights?: string[];
   subProjects?: SubProject[];
 }
 
@@ -21,6 +25,13 @@ export const experience: ExperienceEntry[] = [
   {
     id: 'htec',
     tags: ['senior'],
+    highlights: [
+      'DRI for a media ingestion & delivery platform: architecture, releases, production ops',
+      'Incident root-cause analysis and live-event on-call',
+      'Primary technical contact for international integrations',
+      'Query performance: indexing, projections, batch operations',
+      'Proposed and secured a dedicated integration environment',
+    ],
     role: 'Senior Software Engineer',
     company: 'HTEC Group (formerly Cognits)',
     location: 'Remote',
@@ -31,6 +42,7 @@ export const experience: ExperienceEntry[] = [
     subProjects: [
       {
         name: 'Enterprise Media & Entertainment Platforms',
+        scope: 'media',
         tech: [
           'Java/Spring Boot', 'Ruby on Rails', 'SQL', 'GraphQL/Hasura', 'AWS (S3, ECS/Fargate)',
           'Docker', 'Jenkins', 'Datadog', 'Splunk', 'SonarQube',
@@ -45,6 +57,7 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'Fintech platform (multi-tenant)',
+        scope: 'fintech',
         tech: ['PHP/CodeIgniter', 'JavaScript', 'AWS'],
         accomplishments: [
           'Resolved validation, registration and onboarding defects, including email/OTP flows; coordinated releases',
@@ -52,6 +65,7 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'Investment-tech platform',
+        scope: 'invest-tech',
         tech: ['React/Next.js', 'FastAPI', 'PostgreSQL', 'S3'],
         accomplishments: [
           'Helped recover a partially non-functional product: frontend/backend integration, auth/RBAC, document workflows, deployment and CI/CD',
@@ -59,6 +73,7 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'Advisory firm website',
+        scope: 'advisory-site',
         tech: ['WordPress/Elementor', 'PHP'],
         accomplishments: [
           'Led development with reusable components, worked directly with the client, deployed across environments including DNS and migration',
@@ -108,6 +123,7 @@ export const experience: ExperienceEntry[] = [
     subProjects: [
       {
         name: 'IoT cold-chain monitoring platform',
+        scope: 'cold-chain',
         tech: ['Python', 'Frappe/ERPNext', 'MariaDB', 'Redis', 'TypeScript', 'Docker', 'Web Bluetooth'],
         accomplishments: [
           'Direct Bluetooth sensor downloads, automatic temperature-excursion alerts, route-driven delivery monitoring, branded PDF compliance reports',
@@ -115,6 +131,7 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'CAD/BIM quantity takeoff pipeline',
+        scope: 'cad-bim',
         tech: ['Python', 'IfcOpenShell', 'ezdxf', 'pytest'],
         accomplishments: [
           'Multi-format ingestion (DWG, RVT, IFC), quantity consolidation and de-duplication, file-aware caching, source-data auditing',
@@ -122,6 +139,7 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'Alina: AI legal-document processing',
+        scope: 'alina',
         tech: ['Python', 'Flask', 'OCR', 'LLM APIs', 'AWS'],
         accomplishments: [
           'Document extraction pipeline with OCR, structured output and Excel report generation; agent evaluations for extraction quality',
@@ -129,11 +147,13 @@ export const experience: ExperienceEntry[] = [
       },
       {
         name: 'Aquacorp',
+        scope: 'aquacorp',
         tech: ['Node.js', 'Express'],
         accomplishments: ['REST services for water-resource monitoring'],
       },
       {
         name: 'Educational game service',
+        scope: 'edu-game',
         tech: ['React Native', 'Go', 'MongoDB'],
         accomplishments: ['Auth, progress persistence, mission-based learning'],
       },

@@ -1,59 +1,36 @@
 @use 'variables' as *;
-@use 'mixins' as *;
 
-.expertise {
-  @include section-padding;
+.stack {
+  display: grid;
+  gap: 18px;
+  padding: 72px 44px 24px 40px;
 
-  .expertise-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+  @media (max-width: $bp-mobile) { padding: 48px 16px 16px; }
 
-    @media (max-width: $bp-tablet) {
-      grid-template-columns: 1fr;
-    }
-  }
+  .section-title { margin-bottom: 0; }
+}
 
-  .skill-card {
-    @include glass-card;
-    padding: 28px;
-    position: relative;
-    overflow: hidden;
+.stack-json {
+  margin: 0;
+  padding: 20px 22px;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background: $panel;
+  font-family: $font-mono;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: $text-dark-secondary;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 
-    .skill-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 16px;
-    }
+  // Entries are indented 2ch; wrapped array lines hang a further 2ch under the key.
+  .stack-entry { display: block; padding-left: 2ch; }
+  .stack-entry .com { display: block; }
+  .stack-line { display: block; padding-left: 2ch; text-indent: -2ch; }
+  .com { color: $text-dim; }
+  .key { color: $blue; }
+  .str { color: $text-dark-primary; }
+  .pun { color: $text-dark-muted; }
 
-    .skill-card-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      @include gradient-text;
-    }
-
-    .skill-card-3d {
-      width: 60px;
-      height: 60px;
-      flex-shrink: 0;
-    }
-
-    .skill-card-description {
-      font-size: 0.9rem;
-      color: $text-dark-secondary;
-      margin-bottom: 16px;
-      line-height: 1.5;
-
-      .light-mode & {
-        color: $text-light-secondary;
-      }
-    }
-
-    .skill-card-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-  }
+  @media (max-width: $bp-mobile) { padding: 14px; font-size: 12.5px; }
 }

@@ -1,260 +1,149 @@
-@use '../styles/variables' as *;
-@use '../styles/mixins' as *;
+@use 'variables' as *;
 
-.projects-section {
-  @include section-padding;
-  position: relative;
-  overflow: hidden;
+.projects {
+  display: grid;
+  gap: 18px;
+  padding: 72px 44px 48px 40px;
 
-  // 3D scene background
-  .projects-scene {
-    z-index: 0;
-    filter: blur(1px);
-    will-change: transform;
+  @media (max-width: $bp-mobile) { padding: 48px 16px 32px; }
 
-    @media (max-width: $bp-mobile) {
-      display: none;
-    }
+  .section-title { margin-bottom: 0; }
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 14px;
+}
+
+.project-card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background: $panel;
+  transition: border-color $transition-fast;
+
+  &:hover { border-color: rgba($accent, 0.35); }
+
+  &.is-featured {
+    border-color: rgba($accent, 0.45);
+    padding: 24px 26px;
+
+    .project-title { font-size: clamp(22px, 2.2vw, 30px); }
   }
+}
 
-  .featured-project {
-    @include glass-card;
-    padding: 32px;
-    margin-bottom: 40px;
-    display: flex;
-    gap: 32px;
-    align-items: center;
-    border-color: rgba($gradient-start, 0.2);
-    position: relative;
-    perspective: 800px;
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: $font-mono;
+  font-size: 12px;
+}
 
-    // Animated gradient border glow
-    &::before {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba($gradient-start, 0.4),
-        rgba($gradient-end, 0.1),
-        rgba($gradient-start, 0.4)
-      );
-      background-size: 200% 200%;
-      animation: borderShimmer 6s ease-in-out infinite;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: -1;
-    }
+.project-path { color: $text-dim; }
 
-    @keyframes borderShimmer {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
+.project-collab,
+.project-pin {
+  padding: 2px 8px;
+  border: 1px solid $line;
+  border-radius: 5px;
+  color: $text-dark-muted;
+  font-size: 11px;
+}
 
-    @media (max-width: $bp-mobile) {
-      flex-direction: column;
-    }
+.project-pin { color: $accent; border-color: rgba($accent, 0.45); }
 
-    .featured-image {
-      flex: 1;
-      border-radius: 12px;
-      overflow: hidden;
+.project-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
 
-      img {
-        width: 100%;
-        height: auto;
-        display: block;
-        border-radius: 12px;
-        transition: transform $transition-normal;
-      }
+.project-description {
+  font-size: 15px;
+  line-height: 1.55;
+  color: $text-dark-secondary;
+}
 
-      &:hover img {
-        transform: scale(1.03);
-      }
-    }
+.project-context {
+  font-family: $font-mono;
+  font-size: 12px;
+  color: $text-dark-muted;
+}
 
-    .featured-info {
-      flex: 1;
+.project-highlights {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: rgba($accent, 0.04);
+  list-style: none;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: $text-dark-secondary;
 
-      .featured-label {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        color: $gradient-start;
-        margin-bottom: 8px;
-      }
+  li { display: grid; grid-template-columns: 16px 1fr; }
+  li::before { content: '+'; color: $accent; }
+}
 
-      .category-badge {
-        margin-bottom: 10px;
-      }
+.project-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
-      .featured-title {
-        font-size: 1.8rem;
-        font-weight: 700;
-        @include gradient-text;
-        margin-bottom: 12px;
-      }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: $font-mono;
+  font-size: 12.5px;
 
-      .featured-description {
-        font-size: 0.95rem;
-        color: $text-dark-secondary;
-        line-height: 1.6;
-        margin-bottom: 16px;
+  a { color: $blue; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a.is-live { color: $accent; }
+}
 
-        .light-mode & { color: $text-light-secondary; }
-      }
+.projects-more-title {
+  margin-top: 18px;
+  font-family: $font-mono;
+  font-size: 14px;
+  font-weight: 400;
+  color: $text-dark-muted;
 
-      .featured-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 16px;
-      }
+  .p { color: $accent; }
+}
 
-      .featured-links {
-        display: flex;
-        gap: 12px;
+.projects-more {
+  list-style: none;
+  border: 1px solid $line;
+  border-radius: 10px;
+  background: $panel;
+  font-family: $font-mono;
+  font-size: 13px;
 
-        a {
-          padding: 8px 20px;
-          border-radius: 20px;
-          font-size: 0.85rem;
-          font-weight: 600;
-          text-decoration: none;
-          border: 1px solid $glass-border;
-          color: $text-dark-secondary;
-          transition: all $transition-fast;
-
-          &:hover {
-            border-color: $gradient-start;
-            color: $gradient-start;
-            box-shadow: 0 0 20px rgba($gradient-start, 0.15);
-          }
-
-          .light-mode & {
-            color: $text-light-secondary;
-            &:hover { color: $accent; border-color: $accent; }
-          }
-        }
-      }
-    }
-  }
-
-  .projects-grid {
+  li {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    perspective: 1000px;
+    grid-template-columns: 96px minmax(180px, 260px) minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding: 10px 16px;
+    border-top: 1px solid $line;
 
-    @media (max-width: $bp-mobile) {
+    &:first-child { border-top: 0; }
+
+    @media (max-width: 1000px) {
       grid-template-columns: 1fr;
+      gap: 4px;
+      .perm { display: none; }
     }
   }
 
-  .project-card {
-    @include glass-card;
-    padding: 0;
-    overflow: hidden;
-    transition: transform $transition-fast, box-shadow $transition-fast;
-    position: relative;
-
-    // Shimmer sweep on hover
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba($gradient-start, 0.06),
-        transparent
-      );
-      transition: left 0.6s ease;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    &:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3),
-                  0 0 30px rgba($gradient-start, 0.08);
-
-      &::before {
-        left: 100%;
-      }
-    }
-
-    .project-image {
-      width: 100%;
-      height: 180px;
-      overflow: hidden;
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform $transition-normal;
-      }
-
-      &:hover img {
-        transform: scale(1.05);
-      }
-    }
-
-    .project-info {
-      padding: 20px;
-
-      .category-badge {
-        margin-bottom: 8px;
-      }
-
-      .project-title {
-        font-size: 1.1rem;
-        font-weight: 700;
-        margin-bottom: 8px;
-        @include gradient-text;
-      }
-
-      .project-description {
-        font-size: 0.85rem;
-        color: $text-dark-secondary;
-        line-height: 1.5;
-        margin-bottom: 12px;
-
-        .light-mode & { color: $text-light-secondary; }
-      }
-
-      .project-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 12px;
-      }
-
-      .project-links {
-        display: flex;
-        gap: 10px;
-
-        a {
-          font-size: 0.8rem;
-          color: $gradient-start;
-          text-decoration: none;
-          font-weight: 600;
-          transition: color $transition-fast;
-
-          &:hover {
-            color: $gradient-end;
-          }
-        }
-      }
-    }
-  }
+  .perm { color: $text-dim; }
+  .name { color: $text-dark-primary; }
+  .desc { min-width: 0; font-family: $font-primary; font-size: 14px; color: $text-dark-muted; }
 }

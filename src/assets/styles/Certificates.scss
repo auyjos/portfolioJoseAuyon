@@ -1,145 +1,40 @@
-@use '../styles/variables' as *;
-@use '../styles/mixins' as *;
+@use 'variables' as *;
 
-.certifications-container {
-  @include section-padding;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  position: relative;
-  overflow: hidden;
+.certs {
+  display: grid;
+  gap: 18px;
+  padding: 48px 44px 24px 40px;
 
-  .section-title {
-    text-align: center;
-    margin-bottom: 3rem;
-    font-size: 2.5rem;
-    font-weight: bold;
+  @media (max-width: $bp-mobile) { padding: 32px 16px 16px; }
 
-    @media (max-width: $bp-mobile) {
-      font-size: 2rem;
-    }
-  }
+  .section-title { margin-bottom: 0; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 }
 
-// 3D scenes
-.certs-scene-main,
-.certs-scene-accent {
-  pointer-events: none;
-  will-change: transform;
-  filter: blur(0.5px);
-
-  @media (max-width: $bp-mobile) {
-    display: none;
-  }
+.certs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 10px;
+  list-style: none;
 }
 
-.certifications-grid {
-  @include responsive-grid(280px);
-  perspective: 1000px;
-}
-
-.certification {
-  @include glass-card;
-  opacity: 0;
-  transform: translateY(40px) rotateX(15deg);
-  transform-origin: center bottom;
-  will-change: transform, opacity;
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-  text-align: left;
-  transition: transform $transition-fast, box-shadow $transition-fast;
-
-  // Shimmer sweep on hover
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba($gradient-start, 0.06),
-      transparent
-    );
-    transition: left 0.6s ease;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  &:hover::before {
-    left: 100%;
-  }
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25),
-                0 0 30px rgba($gradient-start, 0.08);
-  }
-
-  h3 {
-    @include gradient-text;
-    margin: 1rem 0 0.5rem;
-    font-size: 1.2rem;
-    transition: all $transition-fast;
-  }
-
-  a {
-    text-decoration: none;
-    display: block;
-
-    &:hover h3 {
-      text-decoration: underline;
-    }
-  }
-}
-
-// Category badge integration
-.certification .category-badge {
-  display: inline-block;
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  margin-bottom: 12px;
-  letter-spacing: 0.03em;
-  opacity: 0;
-  transform: translateX(-10px) scale(0.9);
-}
-
-.cert-provider {
-  margin: 8px 0 0;
-
-  span {
-    font-size: 0.85rem;
-    font-style: italic;
-    color: $text-dark-muted;
-
-    .light-mode & {
-      color: $text-light-secondary;
-    }
-  }
-}
-
-// Certificate image hover
-.zoom {
+.cert {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid $line;
   border-radius: 8px;
-  transition: transform $transition-normal;
-  display: block;
-  margin-bottom: 8px;
-  position: relative;
-  overflow: hidden;
+  background: $panel;
+  font-family: $font-mono;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: $text-dark-muted;
+  white-space: pre-wrap;
 
-  &:hover {
-    transform: scale(1.04);
-  }
-}
-
-// Light mode
-.light-mode {
-  .cert-provider span {
-    color: $text-light-muted;
-  }
+  .dash { color: $text-dim; }
+  .k { color: $blue; }
+  .v { color: $text-dark-primary; }
+  .tag { color: $amber; }
+  a { color: $accent; text-decoration: none; }
+  a:hover { text-decoration: underline; }
 }
