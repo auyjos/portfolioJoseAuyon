@@ -65,4 +65,26 @@ test.describe('Portfolio', () => {
     await page.keyboard.press('Escape');
     await expect(search).toBeHidden();
   });
+
+  test('theme follows the system until a toggle choice survives reload', async ({ page }) => {
+    const root = page.locator('html');
+    const themeColor = page.locator('meta[name="theme-color"]');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(root).not.toHaveAttribute('data-theme');
+    await expect(themeColor).toHaveAttribute('content', '#f4f7fb');
+
+    await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    await expect(themeColor).toHaveAttribute('content', '#0a0e14');
+    await page.reload();
+    await expect(root).toHaveAttribute('data-theme', 'dark');
+    await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 14, 20)');
+
+    await page.getByRole('button', { name: 'Open command palette' }).click();
+    await page.getByRole('combobox', { name: 'Search commands' }).fill('toggle theme');
+    await page.getByRole('option', { name: 'Toggle theme' }).click();
+    await expect(root).toHaveAttribute('data-theme', 'light');
+    await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 247, 251)');
+  });
 });

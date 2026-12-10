@@ -2,19 +2,19 @@
 
 // Editor panel: solid surface, 1px line, small radius. Name kept for existing call sites.
 @mixin glass-card {
-  background: $glass-bg;
-  border: 1px solid $glass-border;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 10px;
   transition: background $transition-fast, border-color $transition-fast;
 
   &:hover {
-    background: $glass-bg-hover;
-    border-color: rgba($accent, 0.35);
+    background: var(--panel-2);
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   }
 }
 
 @mixin gradient-text {
-  color: $accent;
+  color: var(--accent);
 }
 
 @mixin section-padding {

@@ -22,19 +22,19 @@
   gap: 2px;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: $panel;
+  background: var(--panel);
   font-family: $font-mono;
   font-size: 12.5px;
   line-height: 1.6;
-  color: $text-dark-muted;
+  color: var(--muted);
   white-space: pre-wrap;
 
-  .dash { color: $text-dim; }
-  .k { color: $blue; }
-  .v { color: $text-dark-primary; }
-  .tag { color: $amber; }
-  a { color: $accent; text-decoration: none; }
+  .dash { color: var(--dim); }
+  .k { color: var(--second-on-panel); }
+  .v { color: var(--text); }
+  .tag { color: var(--third); }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
 }

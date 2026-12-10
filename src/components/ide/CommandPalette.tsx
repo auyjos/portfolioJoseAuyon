@@ -4,6 +4,7 @@ import cvEnglish from '../../_someFolder/CVEnglishJoseAuyon.pdf';
 import { profile } from '../../data/profile';
 import { projects } from '../../data/projects';
 import { sections, scrollToSection } from '../../data/sections';
+import { toggleTheme } from '../../hooks/useTheme';
 import '../../assets/styles/CommandPalette.scss';
 
 export const PALETTE_OPEN_EVENT = 'palette:open';
@@ -56,6 +57,7 @@ const groups: { label: string; items: Item[] }[] = [
   {
     label: 'Actions',
     items: [
+      { id: 'toggle-theme', label: 'Toggle theme', alias: 'dark light', icon: '◐', run: toggleTheme },
       {
         id: 'download-resume',
         label: 'Download resume',

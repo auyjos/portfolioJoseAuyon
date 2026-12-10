@@ -17,9 +17,9 @@
 .hero-hud {
   font-family: $font-mono;
   font-size: 12px;
-  color: $text-dark-muted;
+  color: var(--muted);
 
-  b { color: $accent; font-weight: 500; }
+  b { color: var(--accent); font-weight: 500; }
 }
 
 // Wordmark + pixel reveal overlay
@@ -50,7 +50,7 @@
   line-height: 0.86;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: $text-dark-primary;
+  color: var(--text);
 }
 
 .hero-cursor {
@@ -58,7 +58,7 @@
   width: 0.42em;
   height: 0.13em;
   margin-left: 0.06em;
-  background: $accent;
+  background: var(--accent);
   animation: hero-blink 1.05s steps(1) infinite;
 }
 
@@ -70,7 +70,7 @@
   gap: 48px;
   align-items: center;
   padding-top: 18px;
-  border-top: 1px solid $line;
+  border-top: 1px solid var(--line);
 
   @media (max-width: 1100px) { grid-template-columns: 1fr; gap: 24px; }
 }
@@ -86,14 +86,14 @@
   font-size: clamp(14px, 1.3vw, 18px);
   line-height: 1.5;
 
-  .p { color: $accent; }
+  .p { color: var(--accent); }
 }
 
 .hero-bio {
   max-width: 620px;
   font-size: clamp(15.5px, 1.35vw, 19px);
   line-height: 1.55;
-  color: $text-dark-secondary;
+  color: var(--text-2);
 }
 
 .hero-ctas {
@@ -111,23 +111,23 @@
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: $panel;
-  color: $text-dark-primary;
+  background: var(--panel);
+  color: var(--text);
   font-family: $font-mono;
   font-size: 13px;
   text-decoration: none;
   transition: border-color $transition-fast;
 
-  .k { color: $accent; }
+  .k { color: var(--accent); }
 
-  &:hover { border-color: $accent; }
+  &:hover { border-color: var(--accent); }
 
   &.primary {
     border: 0;
-    background: $accent;
-    color: $accent-ink;
+    background: var(--accent);
+    color: var(--accent-ink);
     font-weight: 700;
   }
 }
@@ -140,11 +140,11 @@
 
   li {
     padding: 3px 8px;
-    border: 1px solid $line;
+    border: 1px solid var(--line);
     border-radius: 5px;
     font-family: $font-mono;
     font-size: 12px;
-    color: $text-dark-muted;
+    color: var(--muted);
   }
 }
 
@@ -152,7 +152,7 @@
   position: relative;
   height: 300px;
   margin: 0;
-  border: 1px dashed $line;
+  border: 1px dashed var(--line);
   border-radius: 12px;
 
   @media (max-width: $bp-mobile) { height: 240px; }
@@ -175,9 +175,9 @@
   z-index: 1;
   font-family: $font-mono;
   font-size: 12px;
-  color: $text-dark-muted;
+  color: var(--muted);
   pointer-events: none;
 }
 
-.hero-model-tag { top: 10px; left: 12px; b { color: $accent; font-weight: 500; } }
+.hero-model-tag { top: 10px; left: 12px; b { color: var(--accent); font-weight: 500; } }
 .hero-model-hint { right: 12px; bottom: 10px; }

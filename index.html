@@ -4,7 +4,30 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/jicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0c0e0c" />
+    <meta name="theme-color" content="#0a0e14" />
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const systemTheme = window.matchMedia('(prefers-color-scheme: light)');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+        } catch {
+          // Storage may be unavailable. The CSS media query still applies.
+        }
+
+        function updateThemeColor() {
+          const light = root.dataset.theme === 'light' || (!root.dataset.theme && systemTheme.matches);
+          themeColor.content = light ? '#f4f7fb' : '#0a0e14';
+        }
+
+        updateThemeColor();
+        systemTheme.addEventListener('change', updateThemeColor);
+        window.addEventListener('themechange', updateThemeColor);
+      })();
+    </script>
     <meta name="description" content="José Auyón — Senior Software Engineer: backend, platform &amp; applied AI" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

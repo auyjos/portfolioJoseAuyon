@@ -2,6 +2,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { sections, scrollToSection } from '../../data/sections';
 import useScrollProgress from '../../hooks/useScrollProgress';
 import useScrollMetrics from '../../hooks/useScrollMetrics';
+import useTheme, { toggleTheme } from '../../hooks/useTheme';
 import CommandPalette, { openCommandPalette } from './CommandPalette';
 import cvEnglish from '../../_someFolder/CVEnglishJoseAuyon.pdf';
 import '../../assets/styles/Ide.scss';
@@ -69,6 +70,16 @@ function Minimap({ active }: { active: number }) {
   );
 }
 
+function ThemeButton() {
+  const theme = useTheme();
+  const next = theme === 'dark' ? 'light' : 'dark';
+  return (
+    <button type="button" className="ide-theme-btn" onClick={toggleTheme} aria-label={`Switch to ${next} theme`}>
+      <span aria-hidden="true">{theme === 'dark' ? '◐' : '◑'}</span> {theme}
+    </button>
+  );
+}
+
 function StatusLine({ file }: { file: string }) {
   const { y } = useScrollMetrics();
   return (
@@ -78,6 +89,7 @@ function StatusLine({ file }: { file: string }) {
       <span className="ide-status-file">{file}</span>
       <span className="push">Ln {Math.floor(y / LINE_H) + 1}, Col 1</span>
       <span>GMT−6</span>
+      <ThemeButton />
     </footer>
   );
 }
@@ -110,6 +122,7 @@ export default function IdeShell({ children }: { children: ReactNode }) {
           <button type="button" className="ide-kbd-btn" onClick={openCommandPalette} aria-label="Open command palette">
             <kbd>Ctrl K</kbd>
           </button>
+          <ThemeButton />
           <a className="ide-solid-btn" href={cvEnglish} download="CVEnglishJoseAuyon.pdf">resume.pdf ↓</a>
         </div>
       </header>

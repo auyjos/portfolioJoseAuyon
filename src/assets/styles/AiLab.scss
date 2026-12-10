@@ -66,22 +66,21 @@
 
 .ai-lab-badge--certified,
 .ai-lab-badge--research {
-  color: var(--blue);
-  border-color: #2c4a5e;
+  color: var(--second-on-panel);
+  border-color: color-mix(in srgb, var(--second) 35%, transparent);
 }
 
 .ai-lab-badge--research {
-  background: color-mix(in srgb, var(--blue) 8%, transparent);
+  background: color-mix(in srgb, var(--second) 8%, transparent);
 }
 
 .ai-lab-badge--coursework {
-  color: #d7b8ff;
-  border-color: #4a3b5e;
+  border-color: color-mix(in srgb, var(--muted) 45%, transparent);
 }
 
 .ai-lab-badge--experiment {
-  color: var(--amber);
-  border-color: #5e4a2c;
+  color: var(--third);
+  border-color: color-mix(in srgb, var(--third) 35%, transparent);
 }
 
 .ai-lab-badge--live {
@@ -116,7 +115,7 @@
 
 .ai-lab-index {
   padding: 14px 0 0 12px;
-  color: var(--blue);
+  color: var(--accent);
   font: 12px var(--font-code);
 }
 
@@ -159,11 +158,11 @@
 }
 
 .ai-lab-code-string {
-  color: var(--amber);
+  color: var(--third);
 }
 
 .ai-lab-code-function {
-  color: var(--blue);
+  color: var(--second);
 }
 
 .ai-lab-chips {
@@ -171,13 +170,9 @@
 }
 
 .ai-lab-repositories a {
-  color: var(--muted);
+  color: var(--accent);
   font: 12px var(--font-code);
   text-underline-offset: 3px;
-
-  &:hover {
-    color: var(--accent);
-  }
 }
 
 @media (width < 900px) {

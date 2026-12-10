@@ -22,15 +22,15 @@
   gap: 10px;
   min-width: 0;
   padding: 18px 20px;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: $panel;
+  background: var(--panel);
   transition: border-color $transition-fast;
 
-  &:hover { border-color: rgba($accent, 0.35); }
+  &:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
 
   &.is-featured {
-    border-color: rgba($accent, 0.45);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     padding: 24px 26px;
 
     .project-title { font-size: clamp(22px, 2.2vw, 30px); }
@@ -46,18 +46,18 @@
   font-size: 12px;
 }
 
-.project-path { color: $text-dim; }
+.project-path { color: var(--muted); }
 
 .project-collab,
 .project-pin {
   padding: 2px 8px;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 5px;
-  color: $text-dark-muted;
+  color: var(--muted);
   font-size: 11px;
 }
 
-.project-pin { color: $accent; border-color: rgba($accent, 0.45); }
+.project-pin { color: var(--third); border-color: color-mix(in srgb, var(--third) 45%, transparent); }
 
 .project-title {
   font-size: 19px;
@@ -68,30 +68,30 @@
 .project-description {
   font-size: 15px;
   line-height: 1.55;
-  color: $text-dark-secondary;
+  color: var(--text-2);
 }
 
 .project-context {
   font-family: $font-mono;
   font-size: 12px;
-  color: $text-dark-muted;
+  color: var(--muted);
 }
 
 .project-highlights {
   display: grid;
   gap: 4px;
   padding: 10px 12px;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba($accent, 0.04);
+  background: color-mix(in srgb, var(--accent) 4%, transparent);
   list-style: none;
   font-family: $font-mono;
   font-size: 12.5px;
   line-height: 1.5;
-  color: $text-dark-secondary;
+  color: var(--text-2);
 
   li { display: grid; grid-template-columns: 16px 1fr; }
-  li::before { content: '+'; color: $accent; }
+  li::before { content: '+'; color: var(--accent); }
 }
 
 .project-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -103,9 +103,8 @@
   font-family: $font-mono;
   font-size: 12.5px;
 
-  a { color: $blue; text-decoration: none; }
+  a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  a.is-live { color: $accent; }
 }
 
 .projects-more-title {
@@ -113,16 +112,16 @@
   font-family: $font-mono;
   font-size: 14px;
   font-weight: 400;
-  color: $text-dark-muted;
+  color: var(--muted);
 
-  .p { color: $accent; }
+  .p { color: var(--accent); }
 }
 
 .projects-more {
   list-style: none;
-  border: 1px solid $line;
+  border: 1px solid var(--line);
   border-radius: 10px;
-  background: $panel;
+  background: var(--panel);
   font-family: $font-mono;
   font-size: 13px;
 
@@ -132,7 +131,7 @@
     gap: 16px;
     align-items: baseline;
     padding: 10px 16px;
-    border-top: 1px solid $line;
+    border-top: 1px solid var(--line);
 
     &:first-child { border-top: 0; }
 
@@ -143,7 +142,7 @@
     }
   }
 
-  .perm { color: $text-dim; }
-  .name { color: $text-dark-primary; }
-  .desc { min-width: 0; font-family: $font-primary; font-size: 14px; color: $text-dark-muted; }
+  .perm { color: var(--dim); }
+  .name { color: var(--text); }
+  .desc { min-width: 0; font-family: $font-primary; font-size: 14px; color: var(--muted); }
 }

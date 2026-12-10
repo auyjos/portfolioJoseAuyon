@@ -30,7 +30,7 @@
   font-size: 15px;
 
   span:first-child { color: var(--accent); }
-  span:last-child { color: var(--amber); }
+  span:last-child { color: var(--third); }
 }
 
 .experience-columns {
@@ -75,7 +75,7 @@
   }
 
   &[aria-pressed='true'] {
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    background: var(--panel-2);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
   }
 }
@@ -87,14 +87,13 @@
 
 .experience-graph,
 .experience-edge {
-  color: var(--amber);
+  color: var(--third);
   white-space: pre;
 }
 
-.experience-graph span,
 .experience-node,
 .experience-ref {
-  color: var(--accent);
+  color: var(--third);
 }
 
 .experience-message {
@@ -105,7 +104,7 @@
 
 .experience-hash,
 .experience-hunk-heading {
-  color: var(--blue);
+  color: var(--second-on-panel);
 }
 
 .experience-date {
@@ -166,7 +165,7 @@
     line-height: 1.5;
     overflow-wrap: anywhere;
 
-    span { color: var(--accent); }
+    span { color: var(--accent-on-tint); }
   }
 }
 
@@ -186,7 +185,7 @@
 
     &::before {
       content: 'M\00a0';
-      color: var(--amber);
+      color: var(--third);
     }
   }
 }
@@ -345,7 +344,7 @@
     > summary {
       display: flex;
       align-items: center;
-      color: var(--amber);
+      color: var(--third);
 
       &::before {
         content: '';

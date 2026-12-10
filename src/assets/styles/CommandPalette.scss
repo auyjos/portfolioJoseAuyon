@@ -10,11 +10,11 @@
   border-radius: 10px;
   background: var(--panel);
   color: var(--text);
-  box-shadow: 0 16px 56px #0009;
+  box-shadow: 0 16px 56px color-mix(in srgb, var(--scrim) 60%, transparent);
   font: 13px / 1.5 var(--font-code);
 
   &::backdrop {
-    background: rgb(0 0 0 / 65%);
+    background: color-mix(in srgb, var(--scrim) 65%, transparent);
   }
 
   &__panel {
@@ -101,7 +101,7 @@
 
     &[aria-selected='true'] {
       background: var(--panel-2);
-      color: var(--accent);
+      color: var(--accent-on-tint);
 
       span {
         color: inherit;
