@@ -13,12 +13,14 @@ export interface ExperienceEntry {
   endDate: string;
   description: string;
   techStack: string[];
+  tags?: string[];
   subProjects?: SubProject[];
 }
 
 export const experience: ExperienceEntry[] = [
   {
     id: 'htec',
+    tags: ['senior'],
     role: 'Senior Software Engineer',
     company: 'HTEC Group (formerly Cognits)',
     location: 'Remote',
