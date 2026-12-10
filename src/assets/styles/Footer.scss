@@ -35,6 +35,52 @@
   @media (max-width: $bp-mobile) { padding: 14px; font-size: 12.5px; }
 }
 
+.contact-panel {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.contact-panel .contact-script { justify-self: stretch; }
+
+.contact-run {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: $font-mono;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.contact-output {
+  justify-self: stretch;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-family: $font-mono;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  .p, .ok { color: var(--accent); }
+  .com { color: var(--muted); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  > div { animation: contact-line 160ms ease-out; }
+}
+
+@keyframes contact-line {
+  from { opacity: 0; transform: translateX(-4px); }
+}
+
 .contact-meta {
   font-family: $font-mono;
   font-size: 12px;

@@ -28,9 +28,33 @@ function Links({ project }: { project: Project }) {
   );
 }
 
+// Tilt toward the cursor with a soft glint. Mouse/trackpad only, never under reduced motion.
+const canTilt = () =>
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAX_TILT = 5; // degrees
+
+function tilt(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== 'mouse' || !canTilt()) return;
+  const el = e.currentTarget, r = el.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--ry', `${(x - 0.5) * 2 * MAX_TILT}deg`);
+  el.style.setProperty('--rx', `${(0.5 - y) * 2 * MAX_TILT}deg`);
+  el.style.setProperty('--mx', `${x * 100}%`);
+  el.style.setProperty('--my', `${y * 100}%`);
+  el.classList.add('is-tilting');
+}
+
+function untilt(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  el.classList.remove('is-tilting');
+  el.style.removeProperty('--rx');
+  el.style.removeProperty('--ry');
+}
+
 function Card({ project }: { project: Project }) {
   return (
-    <article className={`project-card${project.featured ? ' is-featured' : ''}`}>
+    <article className={`project-card${project.featured ? ' is-featured' : ''}`} onPointerMove={tilt} onPointerLeave={untilt}>
       <div className="project-meta">
         <span className="project-path">projects/{project.id}/</span>
         <CategoryBadge category={CATEGORY_LABEL[project.category]} />

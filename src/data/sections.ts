@@ -12,5 +12,15 @@ export const sections = [
 export type SectionId = (typeof sections)[number]['id'];
 
 export function scrollToSection(id: SectionId | string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const section = document.getElementById(id);
+  if (!section) return;
+  section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Editor-style "jumped to file" flash on the section heading once the scroll lands.
+  const heading = section.querySelector<HTMLElement>('.section-title, h1');
+  if (!heading) return;
+  window.setTimeout(() => {
+    heading.classList.remove('is-flash');
+    void heading.offsetWidth; // restart the animation on repeat jumps
+    heading.classList.add('is-flash');
+  }, 450);
 }

@@ -25,9 +25,28 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--panel);
-  transition: border-color $transition-fast;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: border-color $transition-fast, transform 220ms ease-out;
 
   &:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+  // Glint that follows the cursor while tilting (decorative, never over text contrast-critical areas).
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--glow) 12%, transparent), transparent 45%);
+    opacity: 0;
+    transition: opacity 220ms ease-out;
+    pointer-events: none;
+  }
+
+  &.is-tilting {
+    transition: border-color $transition-fast, transform 60ms linear;
+    &::after { opacity: 1; }
+  }
 
   &.is-featured {
     border-color: color-mix(in srgb, var(--accent) 45%, transparent);

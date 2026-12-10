@@ -66,6 +66,29 @@ test.describe('Portfolio', () => {
     await expect(search).toBeHidden();
   });
 
+  test('terminal easter eggs respond', async ({ page }) => {
+    const input = page.getByLabel('Terminal command');
+    const log = page.getByRole('log', { name: 'Terminal output' });
+    for (const [cmd, expected] of [['neofetch', 'jose@portfolio'], ['top', 'COMMAND'], ['sudo hire-jose', 'access granted'], ['sudo rm -rf /', 'sudoers'], ['matrix', 'wake up, neo']]) {
+      await input.fill(cmd);
+      await input.press('Enter');
+      await expect(log).toContainText(expected);
+    }
+  });
+
+  test('contact.sh run prints every channel', async ({ page }) => {
+    await page.getByRole('button', { name: /run \.\/contact\.sh/ }).click();
+    const out = page.getByRole('log', { name: 'contact.sh output' });
+    await expect(out).toContainText('exit 0', { timeout: 5000 });
+    await expect(out.getByRole('link')).toHaveCount(4);
+  });
+
+  test('navigating flashes the section heading', async ({ page }) => {
+    const nav = page.locator(isPhone(page) ? '.ide-dock' : '.ide-tabs');
+    await nav.getByRole('link', { name: /stack/ }).click();
+    await expect(page.locator('#expertise .section-title')).toHaveClass(/is-flash/, { timeout: 3000 });
+  });
+
   test('theme follows the system until a toggle choice survives reload', async ({ page }) => {
     const root = page.locator('html');
     const themeColor = page.locator('meta[name="theme-color"]');

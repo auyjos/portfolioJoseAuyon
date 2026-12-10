@@ -109,6 +109,17 @@ body {
   text-align: left;
 }
 
+// "Jumped to file" flash after a tab / dock / palette / terminal navigation.
+// Under reduced motion the global rule below collapses it to nothing.
+.is-flash {
+  animation: file-flash 700ms ease-out;
+}
+
+@keyframes file-flash {
+  0% { background: color-mix(in srgb, var(--accent) 22%, transparent); box-shadow: -10px 0 0 color-mix(in srgb, var(--accent) 22%, transparent); }
+  100% { background: transparent; box-shadow: -10px 0 0 transparent; }
+}
+
 // File-section header pieces: `// file.ext` hud line and `$ command` line
 .section-hud {
   font-family: $font-mono;

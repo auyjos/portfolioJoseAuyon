@@ -1,8 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent, ReactNode } from 'react';
 import cvEnglish from '../../_someFolder/CVEnglishJoseAuyon.pdf';
 import { profile } from '../../data/profile';
 import { projects } from '../../data/projects';
+import { experience } from '../../data/experience';
+import { certificates } from '../../data/certificates';
 import { sections, scrollToSection } from '../../data/sections';
 import '../../assets/styles/Terminal.scss';
 
@@ -13,8 +15,65 @@ const help = [
   'cd <file> · open <file>',
   'cat about.md · git log',
   'open resume · contact · clear',
+  'neofetch · top · matrix · sudo …',
   '↑/↓ history · Tab complete',
 ];
+
+// Easter eggs. All text comes from the public data files.
+const neofetch = [
+  ' ▀▀█ ▄▀▀▄   jose@portfolio',
+  '   █ █▄▄█   role   ' + profile.headline.replace(/^Senior Software Engineer: /, 'Senior SWE · '),
+  ' ▄ █ █  █   loc    ' + profile.location,
+  ' ▀▀  ▀  ▀   stack  Java · Rails · Python · TypeScript · AWS',
+  '            certs  ' + certificates.length + ' · theme Signal · shell editor (direction A)',
+];
+
+// `top`: one process per role. Current roles are Running, past ones Sleeping.
+const top = [
+  '  PID S COMMAND          WHERE',
+  ...experience.slice(0, 5).map((e, i) => {
+    const cmd = (e.techStack[0] ?? e.role).toLowerCase().replace(/\s+/g, '-').slice(0, 16).padEnd(16);
+    const state = e.endDate === 'Present' ? 'R' : 'S';
+    return `${String(1021 + i * 37).padStart(5)} ${state} ${cmd} ${e.company.replace(/ \(.*\)$/, '')}`;
+  }),
+];
+
+const contactLinks = () => [
+  <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,
+  <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>,
+  <a href={profile.links.email}>{profile.links.email.replace(/^mailto:/, '')}</a>,
+];
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// `matrix`: 3 s of glyph rain over the terminal only, in the theme's glow colour.
+function MatrixRain({ onDone }: { onDone: () => void }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) { onDone(); return; }
+    const w = (canvas.width = canvas.clientWidth), h = (canvas.height = canvas.clientHeight);
+    const glow = getComputedStyle(document.documentElement).getPropertyValue('--glow').trim() || '#5ee1ff';
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#0f1520';
+    const cols = Math.floor(w / 12), drops = Array.from({ length: cols }, () => Math.random() * -20);
+    const glyphs = 'アイウエオカキクケコ01{}[]<>/=;$';
+    const end = performance.now() + 3000;
+    let raf = 0;
+    const frame = (now: number) => {
+      ctx.globalAlpha = 0.25; ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.font = '12px "Geist Mono", monospace';
+      drops.forEach((y, i) => {
+        ctx.fillText(glyphs[(Math.random() * glyphs.length) | 0], i * 12, y * 14);
+        drops[i] = y * 14 > h && Math.random() > 0.95 ? 0 : y + 1;
+      });
+      if (now < end) raf = requestAnimationFrame(frame); else onDone();
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [onDone]);
+  return <canvas ref={ref} className="portfolio-terminal__matrix" aria-hidden="true" />;
+}
 
 function Prompt() {
   return <span className="portfolio-terminal__prompt" aria-hidden="true"><b>jose@portfolio</b>:~$</span>;
@@ -23,6 +82,12 @@ function Prompt() {
 function runCommand(command: string): ReactNode[] {
   const [verb, ...args] = command.toLowerCase().split(/\s+/);
   const argument = args.join(' ');
+
+  if (verb === 'sudo') {
+    return argument.startsWith('hire')
+      ? ['[sudo] password for recruiter: ••••••••', 'access granted ✓ · open a channel:', ...contactLinks()]
+      : ['jose is not in the sudoers file. This incident will be reported.', 'hint: sudo hire-jose'];
+  }
 
   if (verb === 'cd' || verb === 'open') {
     const section = sections.find(({ file, short }) => argument === file || argument === short);
@@ -44,11 +109,11 @@ function runCommand(command: string): ReactNode[] {
       scrollToSection('history');
       return [];
     case 'contact':
-      return [
-        <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>,
-        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>,
-        <a href={profile.links.email}>{profile.links.email.replace(/^mailto:/, '')}</a>,
-      ];
+      return contactLinks();
+    case 'neofetch':
+      return neofetch;
+    case 'top':
+      return top;
     case 'projects':
       return projects.filter(({ tier }) => tier === 'feature').map(({ title }) => title);
     default:
@@ -68,6 +133,8 @@ export default function Terminal() {
   const [transcript, setTranscript] = useState<{ command: string; lines: ReactNode[] }[]>([
     { command: 'whoami', lines: [identity] },
   ]);
+  const [matrix, setMatrix] = useState(false);
+  const endMatrix = useCallback(() => setMatrix(false), []);
 
   useEffect(() => {
     const output = outputRef.current;
@@ -87,6 +154,13 @@ export default function Terminal() {
     const normalized = command.toLowerCase().replace(/\s+/g, ' ');
     if (normalized === 'clear') {
       setTranscript([]);
+      return;
+    }
+
+    if (normalized === 'matrix') {
+      const still = reducedMotion();
+      if (!still) setMatrix(true);
+      setTranscript((previous) => [...previous, { command, lines: [still ? 'wake up, neo… (skipped: reduced motion)' : 'wake up, neo…'] }]);
       return;
     }
 
@@ -167,6 +241,7 @@ export default function Terminal() {
         </div>
       </form>
       <a ref={resumeRef} href={cvEnglish} download="CVEnglishJoseAuyon.pdf" hidden />
+      {matrix && <MatrixRain onDone={endMatrix} />}
     </div>
   );
 }
