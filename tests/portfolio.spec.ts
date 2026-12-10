@@ -1,96 +1,68 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+
+// Smoke tests for the editor-shell portfolio. Run with `npm test` (desktop + mobile projects).
+const SECTIONS = ['hero', 'history', 'ai-lab', 'projects', 'expertise', 'credentials', 'contact'];
+// Matches the 768px breakpoint in _variables.scss (`isMobile` is false for viewport-only projects).
+const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) <= 768;
 
 test.describe('Portfolio', () => {
+  let errors: string[];
+
   test.beforeEach(async ({ page }) => {
+    errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
   });
 
-  test('renders hero section with name and title', async ({ page }) => {
-    await expect(page.locator('.hero-name')).toHaveText('José Auyón');
-    await expect(page.locator('.hero-label')).toContainText('Software Engineer');
+  test.afterEach(() => {
+    expect(errors, 'console / page errors').toEqual([]);
   });
 
-  test('dot navigation has 5 dots', async ({ page }) => {
-    const dots = page.locator('.dot-nav .dot');
-    await expect(dots).toHaveCount(5);
+  test('renders every section with content and the name heading', async ({ page }) => {
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('José');
+    for (const id of SECTIONS) await expect(page.locator(`#${id}`)).toBeAttached();
+    await expect(page.locator('.project-card')).toHaveCount(8);
+    await expect(page.locator('.ai-lab-cell')).toHaveCount(8);
   });
 
-  test('clicking dot navigates to section', async ({ page }) => {
-    // Click second dot (Expertise)
-    await page.locator('.dot-nav .dot').nth(1).click();
-    await page.waitForTimeout(1000);
-
-    const expertise = page.locator('#expertise');
-    await expect(expertise).toBeVisible();
+  test('section content is visible without scrolling animations', async ({ page }) => {
+    const card = page.locator('.project-card').first();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
+    expect(await card.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
   });
 
-  test('dark/light mode toggle works', async ({ page }) => {
-    // Starts in dark mode
-    await expect(page.locator('.main-container')).toHaveClass(/dark-mode/);
-
-    // Click toggle
-    await page.locator('.mode-toggle').click();
-    await expect(page.locator('.main-container')).toHaveClass(/light-mode/);
-
-    // Click again
-    await page.locator('.mode-toggle').click();
-    await expect(page.locator('.main-container')).toHaveClass(/dark-mode/);
+  test('a file tab / dock item scrolls to its section and becomes active', async ({ page }) => {
+    const nav = page.locator(isPhone(page) ? '.ide-dock' : '.ide-tabs');
+    await nav.getByRole('link', { name: /projects/ }).click();
+    await expect(nav.locator('[aria-current="page"]')).toContainText('projects', { timeout: 5000 });
   });
 
-  test('expertise section shows 4 skill cards', async ({ page }) => {
-    await page.locator('#expertise').scrollIntoViewIfNeeded();
-    const cards = page.locator('.skill-card');
-    await expect(cards).toHaveCount(4);
-  });
-
-  test('timeline section shows career entries', async ({ page }) => {
+  test('git log: selecting a commit updates the diff', async ({ page }) => {
+    test.skip(isPhone(page), 'mobile uses accordions instead of the diff panel');
     await page.locator('#history').scrollIntoViewIfNeeded();
-    const entries = page.locator('.timeline-entry');
-    await expect(entries).toHaveCount(6);
+    await page.getByRole('button', { name: /Pixel Productions/ }).click();
+    await expect(page.locator('#experience-diff')).toContainText('Pixel Productions');
   });
 
-  test('timeline sub-projects expand on click', async ({ page }) => {
-    await page.locator('#history').scrollIntoViewIfNeeded();
-    const toggle = page.locator('.sub-projects-toggle').first();
-    await toggle.click();
-    await expect(page.locator('.sub-projects.open').first()).toBeVisible();
+  test('terminal runs commands', async ({ page }) => {
+    const input = page.getByLabel('Terminal command');
+    await input.fill('help');
+    await input.press('Enter');
+    await expect(page.getByRole('log', { name: 'Terminal output' })).toContainText('whoami');
   });
 
-  test('projects section shows featured project', async ({ page }) => {
-    await page.locator('#projects').scrollIntoViewIfNeeded();
-    await expect(page.locator('.featured-project')).toBeVisible();
-    await expect(page.locator('.featured-title')).toHaveText('MERN E-commerce Platform');
-  });
-
-  test('projects grid shows remaining projects', async ({ page }) => {
-    await page.locator('#projects').scrollIntoViewIfNeeded();
-    const cards = page.locator('.project-card');
-    await expect(cards).toHaveCount(8);
-  });
-
-  test('certificates section shows credentials', async ({ page }) => {
-    await page.locator('#credentials').scrollIntoViewIfNeeded();
-    const certs = page.locator('.cert-card');
-    await expect(certs).toHaveCount(14);
-  });
-
-  test('footer shows name and social links', async ({ page }) => {
-    await page.locator('.footer').scrollIntoViewIfNeeded();
-    await expect(page.locator('.footer-title')).toContainText('José Auyón');
-    const socials = page.locator('.footer-socials a');
-    await expect(socials).toHaveCount(3);
-  });
-});
-
-test.describe('Responsive', () => {
-  test('mobile viewport shows bottom dot nav', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto('/');
-    await page.waitForLoadState('networkidle');
-
-    const dotNav = page.locator('.dot-nav');
-    // On mobile, dots should be at bottom (flex-direction: row)
-    await expect(dotNav).toBeVisible();
+  test('Ctrl+K opens the command palette and filters', async ({ page }) => {
+    const search = page.getByRole('combobox', { name: 'Search commands' });
+    // Retry: the shortcut listener attaches in an effect just after first paint.
+    await expect(async () => {
+      await page.keyboard.press('Control+k');
+      await expect(search).toBeFocused({ timeout: 500 });
+    }).toPass({ timeout: 5000 });
+    await search.fill('stack');
+    await expect(page.getByRole('option', { name: /stack\.json/ })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(search).toBeHidden();
   });
 });

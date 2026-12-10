@@ -17,5 +17,5 @@ export default defineConfig({
   build: {
     outDir: 'dist',
   },
-  assetsInclude: ['**/*.pdf', '**/*.mp4'],
+  assetsInclude: ['**/*.pdf'],
 });
