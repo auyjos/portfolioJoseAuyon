@@ -1,41 +1,27 @@
 @use 'variables' as *;
 
+// Editor panel: solid surface, 1px line, small radius. Name kept for existing call sites.
 @mixin glass-card {
   background: $glass-bg;
-  backdrop-filter: blur($glass-blur);
-  -webkit-backdrop-filter: blur($glass-blur);
   border: 1px solid $glass-border;
-  border-radius: 16px;
-  transition: background $transition-fast, box-shadow $transition-fast;
+  border-radius: 10px;
+  transition: background $transition-fast, border-color $transition-fast;
 
   &:hover {
     background: $glass-bg-hover;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  }
-
-  .light-mode & {
-    background: $glass-light-bg;
-    border-color: $glass-light-border;
-    backdrop-filter: blur(8px);
-
-    &:hover {
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-    }
+    border-color: rgba($accent, 0.35);
   }
 }
 
 @mixin gradient-text {
-  background: linear-gradient(135deg, $gradient-start, $gradient-end);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: $accent;
 }
 
 @mixin section-padding {
-  padding: 100px 10%;
+  padding: 96px 48px;
 
   @media (max-width: $bp-mobile) {
-    padding: 60px 5%;
+    padding: 56px 16px;
   }
 }
 

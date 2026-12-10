@@ -1,30 +1,53 @@
+// Direction A · Workspace tokens.
+// The same values are exposed as CSS custom properties on :root (index.scss)
+// so new components can use var(--accent) etc. without importing SCSS.
+
 // Colors
-$bg-dark: #0d1116;
+$bg-dark: #0c0e0c;
+$panel: #111411;
+$panel-2: #161a16;
+$line: #222823;
+$accent: #b8ff5c;
+$accent-ink: #0c0e0c;
+$amber: #ffb547;
+$blue: #7cc7ff;
+
+// ponytail: legacy gradient names now map to the single accent, so every
+// existing `linear-gradient($gradient-start, $gradient-end)` renders solid.
+$gradient-start: $accent;
+$gradient-end: $accent;
+
+$text-dark-primary: #e6e8e1;
+$text-dark-secondary: #c9cdc4;
+$text-dark-muted: #959c91;
+$text-dim: #5d655b;
+
+// Light mode was removed; kept so old `.light-mode &` rules still compile.
 $bg-light: #f8f9fa;
-$accent: #5000ca;
-$gradient-start: #667eea;
-$gradient-end: #764ba2;
-
-$text-dark-primary: rgba(255, 255, 255, 1);
-$text-dark-secondary: rgba(255, 255, 255, 0.8);
-$text-dark-muted: rgba(255, 255, 255, 0.4);
-
 $text-light-primary: rgba(0, 0, 0, 0.9);
 $text-light-secondary: rgba(0, 0, 0, 0.7);
 $text-light-muted: rgba(0, 0, 0, 0.4);
 
-// Glass
-$glass-bg: rgba(255, 255, 255, 0.04);
-$glass-bg-hover: rgba(255, 255, 255, 0.08);
-$glass-border: rgba(255, 255, 255, 0.1);
-$glass-blur: 12px;
+// Surfaces (formerly "glass": now solid editor panels, no blur)
+$glass-bg: $panel;
+$glass-bg-hover: $panel-2;
+$glass-border: $line;
+$glass-blur: 0px;
 
 $glass-light-bg: rgba(255, 255, 255, 0.9);
 $glass-light-border: rgba(0, 0, 0, 0.08);
 
-// Typography
-$font-primary: 'Lato', sans-serif;
-$font-mono: 'Courier Prime', monospace;
+// Typography (free fonts, loaded in index.html)
+$font-display: 'Archivo', system-ui, sans-serif;
+$font-primary: 'Geist', system-ui, sans-serif;
+$font-mono: 'Geist Mono', ui-monospace, monospace;
+
+// Shell
+$topbar-h: 44px;
+$statusbar-h: 28px;
+$gutter-w: 56px;
+$minimap-w: 132px;
+$dock-h: 64px;
 
 // Breakpoints
 $bp-mobile: 768px;

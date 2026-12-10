@@ -18,7 +18,7 @@ function Footer() {
   };
 
   return (
-    <footer className="site-footer" onMouseMove={handleMouseMove}>
+    <footer id="contact" className="site-footer" onMouseMove={handleMouseMove}>
       <SceneContainer
         className="footer-scene"
         camera={{ position: [0, 0, 7], fov: 60 }}
