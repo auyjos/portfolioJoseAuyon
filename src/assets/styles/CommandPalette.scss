@@ -1,0 +1,136 @@
+.portfolio-palette {
+  position: fixed;
+  inset: min(14vh, 120px) 0 auto;
+  width: min(560px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - min(14vh, 120px) - 16px);
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 16px 56px #0009;
+  font: 13px / 1.5 var(--font-code);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 65%);
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: min(490px, calc(100dvh - min(14vh, 120px) - 18px));
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+
+    input {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      caret-color: var(--accent);
+
+      &::placeholder {
+        color: var(--muted);
+      }
+
+      &:focus-visible {
+        outline-offset: -1px;
+      }
+    }
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--muted);
+      font: 20px / 1 var(--font-code);
+      cursor: pointer;
+
+      &:hover {
+        border-color: var(--line);
+        color: var(--text);
+      }
+    }
+  }
+
+  &__results {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+
+    &:not(:empty) {
+      padding: 4px 8px 8px;
+    }
+  }
+
+  &__group-label {
+    padding: 10px 10px 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  &__option {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+
+    span {
+      flex: 0 0 2ch;
+      color: var(--muted);
+    }
+
+    &[aria-selected='true'] {
+      background: var(--panel-2);
+      color: var(--accent);
+
+      span {
+        color: inherit;
+      }
+    }
+  }
+
+  &__status:not(:empty) {
+    padding: 10px 18px;
+    color: var(--accent);
+  }
+
+  @media (max-width: 768px) {
+    inset-block-start: 0;
+    width: 100%;
+    max-height: 90dvh;
+    border-radius: 0 0 10px 10px;
+
+    &__panel {
+      max-height: calc(90dvh - 2px);
+    }
+
+    &__header input {
+      font-size: 16px;
+    }
+
+    &__option {
+      min-height: 44px;
+      align-items: center;
+    }
+  }
+}
