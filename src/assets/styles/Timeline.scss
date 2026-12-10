@@ -143,10 +143,6 @@
   }
 }
 
-.experience-promotion {
-  color: var(--amber);
-}
-
 .experience-description {
   color: var(--text-2);
   font: 15px/1.55 var(--font-body);
@@ -307,8 +303,7 @@
       display: none;
     }
 
-    .experience-meta,
-    .experience-promotion {
+    .experience-meta {
       font-size: 11.5px;
     }
 

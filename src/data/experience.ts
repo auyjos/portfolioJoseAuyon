@@ -37,7 +37,7 @@ export const experience: ExperienceEntry[] = [
     location: 'Remote',
     startDate: 'Sep 2025',
     endDate: 'Present',
-    description: 'Engineering owner for enterprise media & entertainment platforms: ingestion, validation and delivery pipelines in production. Promoted from Software Engineer to Senior Software Engineer in Oct 2026.',
+    description: 'Engineering owner for enterprise media & entertainment platforms: ingestion, validation and delivery pipelines in production.',
     techStack: ['Java', 'Spring Boot', 'Ruby on Rails', 'SQL', 'GraphQL/Hasura', 'AWS', 'Docker', 'Jenkins'],
     subProjects: [
       {

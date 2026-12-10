@@ -82,7 +82,7 @@ function CommitRow({ commit, selected, onSelect }: {
 
 function CommitDiff({ commit }: { commit: Commit }) {
   const { entry, project, id, hash } = commit;
-  const [description, promotion] = entry.description.split(' Promoted from ');
+  const { description } = entry;
   const highlights = project?.accomplishments ?? entry.highlights ?? (
     entry.subProjects?.flatMap(({ name, accomplishments }) =>
       accomplishments.map((accomplishment) => `${name}: ${accomplishment}`)
@@ -109,9 +109,6 @@ function CommitDiff({ commit }: { commit: Commit }) {
         <span>{project?.name ?? entry.role}</span>
         <small>{project ? displayCompany(entry) : entry.company}</small>
       </h3>
-      {!project && promotion && (
-        <p className="experience-promotion"><span aria-hidden="true">⬆</span> Promoted from {promotion}</p>
-      )}
       {!project && <p className="experience-description">{description}</p>}
       {highlights.length > 0 && (
         <div className="experience-hunk">
