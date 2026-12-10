@@ -16,7 +16,9 @@
   }
 
   &__output {
-    height: calc(6 * var(--terminal-row));
+    // Grows with output up to 6 rows, then scrolls. (A fixed 6-row box left
+    // 4 empty rows above the first `whoami` and pushed the prompt off-screen.)
+    max-height: calc(6 * var(--terminal-row));
     overflow-y: auto;
     overscroll-behavior: contain;
     overflow-wrap: anywhere;
@@ -27,8 +29,6 @@
   &__transcript {
     display: flex;
     flex-direction: column;
-    justify-content: end;
-    min-height: 100%;
   }
 
   &__prompt {
