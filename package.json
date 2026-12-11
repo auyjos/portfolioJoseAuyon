@@ -16,6 +16,7 @@
     "start": "vite",
     "dev": "vite",
     "build": "tsc && vite build",
+    "embed": "npm --prefix scripts/embed install && node --experimental-strip-types scripts/embed/embed-credentials.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",

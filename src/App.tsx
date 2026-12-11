@@ -6,7 +6,7 @@ import Timeline from './components/sections/Timeline';
 import AiLab from './components/sections/AiLab';
 import Projects from './components/sections/Projects';
 import Expertise from './components/sections/Expertise';
-import Certificates from './components/sections/Certificates';
+import CredentialSpace from './components/sections/CredentialSpace';
 import Footer from './components/layout/Footer';
 import './assets/styles/index.scss';
 
@@ -25,7 +25,7 @@ function App() {
           <AiLab />
           <Projects />
           <Expertise />
-          <Certificates />
+          <CredentialSpace />
           <Footer />
         </IdeShell>
       </div>

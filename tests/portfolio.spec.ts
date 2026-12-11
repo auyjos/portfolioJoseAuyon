@@ -1,9 +1,28 @@
 import { test, expect, type Page } from '@playwright/test';
+import { createHash } from 'node:crypto';
+import { aiLabCells } from '../src/data/aiLab';
+import { certificates } from '../src/data/certificates';
+import { buildCredentialCorpus, embeddingText } from '../src/data/credentialCorpus';
+import { experience } from '../src/data/experience';
+import credentialSpace from '../src/data/generated/credential-space.json';
+import { projects } from '../src/data/projects';
 
 // Smoke tests for the editor-shell portfolio. Run with `npm test` (desktop + mobile projects).
 const SECTIONS = ['hero', 'history', 'ai-lab', 'projects', 'expertise', 'credentials', 'contact'];
 // Matches the 768px breakpoint in _variables.scss (`isMobile` is false for viewport-only projects).
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1440) <= 768;
+
+test('credential embeddings match the corpus and all evidence points to work', () => {
+  const corpus = buildCredentialCorpus({ aiLabCells, certificates, experience, projects });
+  const hash = createHash('sha256').update(JSON.stringify(corpus.map(embeddingText))).digest('hex');
+  expect(credentialSpace.corpusHash, 'Credential embeddings are stale. Run `npm run embed`.').toBe(hash);
+  expect(credentialSpace.docs.map(({ id }) => id)).toEqual(corpus.map(({ id }) => id));
+  for (const doc of credentialSpace.docs) {
+    if (doc.kind !== 'cert') continue;
+    expect(doc.ev).toHaveLength(3);
+    for (const [index] of doc.ev ?? []) expect(credentialSpace.docs[index]?.kind).toBe('work');
+  }
+});
 
 test.describe('Portfolio', () => {
   let errors: string[];
@@ -109,5 +128,66 @@ test.describe('Portfolio', () => {
     await page.getByRole('option', { name: 'Toggle theme' }).click();
     await expect(root).toHaveAttribute('data-theme', 'light');
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(244, 247, 251)');
+  });
+
+  test('credential card and list are ready before the plot mounts', async ({ page }) => {
+    const credentials = page.locator('#credentials');
+    const card = credentials.locator('.credential-card');
+    const list = credentials.getByRole('navigation', { name: 'Credentials' });
+    const java = list.getByRole('button', { name: /Java Backend \(Spring Boot\) Developer/ });
+
+    await expect(credentials.locator('canvas')).toHaveCount(0);
+    await expect(card.getByRole('heading')).toHaveText('Claude Certified Architect');
+    await expect(list.getByRole('button')).toHaveCount(16);
+    await expect(java).toBeVisible();
+    // Keyboard activation on the eager control, without a scroll into the plot.
+    await java.evaluate((button: HTMLButtonElement) => {
+      button.focus({ preventScroll: true });
+    });
+    await page.keyboard.press('Enter');
+    await expect(card.getByRole('heading')).toHaveText('Java Backend (Spring Boot) Developer');
+    await expect(java).toHaveAttribute('aria-pressed', 'true');
+    await expect(card.locator('.credential-evidence a')).toHaveCount(3);
+    await expect(credentials.locator('canvas')).toHaveCount(0);
+  });
+
+  test('credential evidence opens and flashes its section', async ({ page }) => {
+    const credentials = page.locator('#credentials');
+    await credentials.locator('.credential-card').scrollIntoViewIfNeeded();
+    const evidence = credentials.locator('.credential-evidence a').first();
+    await expect(evidence).toHaveAttribute('href', '#ai-lab');
+    await evidence.click();
+    await expect(page.locator('#ai-lab .section-title')).toHaveClass(/is-flash/);
+    await expect(page.locator('#ai-lab .section-title')).toBeInViewport();
+  });
+
+  test('credential preset and keyword search mark matches', async ({ page }) => {
+    const credentials = page.locator('#credentials');
+    await credentials.getByRole('button', { name: 'AI agents and LLMs' }).click();
+    const selected = credentials.locator('.credential-list [aria-pressed="true"]');
+    await expect(selected).toHaveClass('is-hit');
+    await expect(selected.locator('.credential-tag')).toHaveText('ai');
+    const plot = credentials.locator('canvas');
+    await expect(plot).toHaveAttribute('data-search-hits', /^[1-8]$/);
+
+    const query = credentials.getByRole('searchbox');
+    await query.fill('docker');
+    await query.press('Enter');
+    await expect(credentials.getByRole('status')).toContainText('Go API on AWS');
+    await expect(plot).toHaveAttribute('data-search-hits', '8');
+  });
+
+  test('reduced motion assembles the plot immediately and responds to a live change', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const credentials = page.locator('#credentials');
+    const plot = credentials.locator('canvas');
+    await credentials.locator('.credential-frame').scrollIntoViewIfNeeded();
+    await expect(plot).toHaveAttribute('data-assembled', 'true', { timeout: 1000 });
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await credentials.getByRole('button', { name: /re-embed/ }).click();
+    await expect(plot).toHaveAttribute('data-assembled', 'false');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(plot).toHaveAttribute('data-assembled', 'true', { timeout: 1000 });
   });
 });
