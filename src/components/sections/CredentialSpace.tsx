@@ -5,7 +5,17 @@ import * as images from '../../assets/images';
 import '../../assets/styles/CredentialSpace.scss';
 
 type Space = typeof import('../credentials/CredentialPlot');
-const loadSpace = () => import('../credentials/CredentialPlot');
+// A tab opened before a deploy asks for a chunk hash that no longer exists; Netlify's SPA
+// fallback answers with index.html, so the import fails. Reload once to pick up the new build.
+const loadSpace = () => import('../credentials/CredentialPlot').catch((error: unknown) => {
+  let last = 0;
+  try { last = Number(sessionStorage.getItem('chunk-reload')) || 0; } catch { /* storage blocked */ }
+  if (Date.now() - last > 30_000) {
+    try { sessionStorage.setItem('chunk-reload', String(Date.now())); } catch { /* storage blocked */ }
+    location.reload();
+  }
+  throw error;
+});
 const imageMap: Record<string, string | undefined> = images;
 
 export default function CredentialSpace() {

@@ -191,3 +191,20 @@ test.describe('Portfolio', () => {
     await expect(plot).toHaveAttribute('data-assembled', 'true', { timeout: 1000 });
   });
 });
+
+test('a stale credential chunk reloads the page once and recovers', async ({ page }) => {
+  let failed = false;
+  // Simulate a deploy that removed the chunk: Netlify's SPA fallback answers with index.html.
+  await page.route(/CredentialPlot[^/]*\.(tsx|js)(\?.*)?$/, (route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><html></html>' });
+  });
+  await page.goto('/');
+  await page.locator('#credentials .credential-frame').scrollIntoViewIfNeeded();
+  await page.waitForEvent('load');
+  expect(failed).toBe(true);
+  await page.locator('#credentials .credential-frame').scrollIntoViewIfNeeded();
+  await expect(page.locator('#credentials .credential-evidence a')).toHaveCount(3);
+  await expect(page.locator('#credentials canvas')).toHaveCount(1);
+});
